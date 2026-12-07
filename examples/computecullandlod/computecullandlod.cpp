@@ -584,17 +584,14 @@ public:
 
 		vkCmdBindIndexBuffer(cmdBuffer, lodModel.indices.buffer, 0, VK_INDEX_TYPE_UINT32);
 
-		if (vulkanDevice->features.multiDrawIndirect)
+		// The number of draws a single indirect draw call can issue is limited by maxDrawIndirectCount
+		// If multi draw is not available, we must issue separate draw commands (one draw per call)
+		const uint32_t totalDrawCount = static_cast<uint32_t>(indirectCommands.size());
+		const uint32_t maxDrawCount = vulkanDevice->features.multiDrawIndirect ? vulkanDevice->properties.limits.maxDrawIndirectCount : 1;
+		for (uint32_t firstDraw = 0; firstDraw < totalDrawCount; firstDraw += maxDrawCount)
 		{
-			vkCmdDrawIndexedIndirect(cmdBuffer, indirectCommandsBuffers[currentBuffer].buffer, 0, static_cast<uint32_t>(indirectCommands.size()), sizeof(VkDrawIndexedIndirectCommand));
-		}
-		else
-		{
-			// If multi draw is not available, we must issue separate draw commands
-			for (auto j = 0; j < indirectCommands.size(); j++)
-			{
-				vkCmdDrawIndexedIndirect(cmdBuffer, indirectCommandsBuffers[currentBuffer].buffer, j * sizeof(VkDrawIndexedIndirectCommand), 1, sizeof(VkDrawIndexedIndirectCommand));
-			}
+			const uint32_t drawCount = std::min(maxDrawCount, totalDrawCount - firstDraw);
+			vkCmdDrawIndexedIndirect(cmdBuffer, indirectCommandsBuffers[currentBuffer].buffer, firstDraw * sizeof(VkDrawIndexedIndirectCommand), drawCount, sizeof(VkDrawIndexedIndirectCommand));
 		}
 
 		drawUI(cmdBuffer);
