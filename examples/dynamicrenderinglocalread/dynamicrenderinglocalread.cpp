@@ -502,6 +502,8 @@ public:
 				.clearValue = {.color = { 0.0f, 0.0f, 0.0f, 0.0f } }
 			};
 		}
+		// The swap chain image is only written to and never read as an input attachment, so it stays in the color attachment layout it has been transitioned to above
+		colorAttachments[0].imageLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
 
 		// A single depth stencil attachment info can be used, but they can also be specified separately.
 		// When both are specified separately, the only requirement is that the image view is identical.			
