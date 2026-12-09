@@ -1,0 +1,10 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "Calendar page-curl XComponent entry module",
+  "main": "",
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Vulkan paper-curl calendar"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Vulkan calendar page curl"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Calendar page curl"
+    }
+  ]
+}

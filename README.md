@@ -532,6 +532,10 @@ Assorted samples showing graphical effects not special to Vulkan.
 
     Uses a spherical material capture texture array defining environment lighting and reflection information to fake complex lighting.
 
+- [Calendar page curl](examples/calendar/)
+
+    Renders a paper calendar using a cylindrical page-curl fragment shader, with front and back shading, shadows and a [texture atlas](assets/textures/calendar_atlas_r8.ktx) for date text. Supports automatic playback, dragging to turn pages and adjustable curl parameters.
+
 ### Misc
 
 - [Vulkan Gears](examples/gears/)
