@@ -1,0 +1,68 @@
+/*
+ * Copyright (C) 2018 by Sascha Willems - www.saschawillems.de
+ *
+ * Copyright (C) 2026 by luzehui
+ *
+ * This code is licensed under the MIT license (MIT) (http://opensource.org/licenses/MIT)
+ */
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'de.saschawillems.vulkanCalendar'
+    compileSdkVersion rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId 'de.saschawillems.vulkanCalendar'
+        minSdkVersion 24 // Vulkan 1.0
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName '1.0'
+        ndk { abiFilters rootProject.ext.abiFilters }
+        externalNativeBuild {
+            cmake {
+                cppFlags '-std=c++20'
+                arguments '-DANDROID_STL=c++_shared', '-DANDROID_TOOLCHAIN=clang', '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
+            }
+        }
+    }
+    sourceSets { main.assets.srcDirs = ['assets'] }
+    buildTypes { release { minifyEnabled false } }
+    externalNativeBuild { cmake { path 'CMakeLists.txt' } }
+
+    // Keep packaging outputs in build/ for incremental builds.
+    applicationVariants.all { variant ->
+        variant.assembleProvider.configure {
+            doLast {
+                copy {
+                    from variant.outputs.collect { it.outputFile }
+                    into rootProject.file('examples/bin')
+                }
+            }
+        }
+    }
+}
+
+tasks.register('copyCalendarResources') {
+    doLast {
+        copy {
+            from '../../common/res/drawable'
+            into 'src/main/res/drawable'
+            include 'icon.png'
+        }
+        copy {
+            from rootProject.ext.shaderPath + 'glsl/calendar'
+            into 'assets/shaders/glsl/calendar'
+            include '*.spv'
+        }
+        copy {
+            from rootProject.ext.shaderPath + 'glsl/base'
+            into 'assets/shaders/glsl/base'
+            include '*.spv'
+        }
+        copy {
+            from rootProject.ext.assetPath + 'textures'
+            into 'assets/textures'
+            include 'calendar_atlas_r8.ktx'
+        }
+    }
+}
+preBuild.dependsOn copyCalendarResources

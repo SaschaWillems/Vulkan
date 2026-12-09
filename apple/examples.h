@@ -36,6 +36,10 @@
 
 // BASICS
 
+#ifdef MVK_calendar
+#   include "../examples/calendar/calendar.cpp"
+#endif
+
 #ifdef MVK_triangle
 #   include "../examples/triangle/triangle.cpp"
 #endif

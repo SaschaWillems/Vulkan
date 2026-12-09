@@ -89,6 +89,7 @@ endfunction(buildExamples)
 set(EXAMPLES
 	bloom
 	bufferdeviceaddress
+	calendar
 	computecloth
 	computecullandlod
 	computeheadless
